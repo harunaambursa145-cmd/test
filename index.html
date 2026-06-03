@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherWave</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-container" id="bgContainer"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="app-wrapper">
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-cloud-sun"></i></span>
+        <span class="logo-text">WeatherWave</span>
+      </div>
+      <div class="search-section">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search a city..." autocomplete="off" />
+          <button id="searchBtn" aria-label="Search">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+        <div class="search-error" id="searchError">
+          <i class="fa-solid fa-circle-exclamation"></i> City not found. Try: New York, London, Tokyo...
+        </div>
+      </div>
+    </header>
+
+    <div class="loading-screen" id="loadingScreen">
+      <div class="spinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-core"><i class="fa-solid fa-cloud-sun-rain"></i></div>
+      </div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <main class="main-content" id="mainContent">
+
+      <section class="weather-hero">
+        <div class="weather-icon-display" id="weatherIconDisplay"></div>
+        <div class="hero-info">
+          <div class="city-line">
+            <h1 class="city-name" id="cityName">Kuala Lumpur</h1>
+            <span class="country-badge" id="countryBadge">MY</span>
+          </div>
+          <p class="weather-description" id="weatherDesc">Loading...</p>
+          <div class="datetime" id="datetime"></div>
+        </div>
+        <div class="temperature-display">
+          <span class="temp-value" id="tempValue">--</span>
+          <div class="temp-unit-toggle">
+            <button class="unit-btn active" id="btnC" onclick="setUnit('C')">°C</button>
+            <span class="unit-divider">|</span>
+            <button class="unit-btn" id="btnF" onclick="setUnit('F')">°F</button>
+          </div>
+          <button class="fav-btn" id="favBtn">
+            <i class="fa-solid fa-star"></i> Save Favourite
+          </button>
+        </div>
+      </section>
+
+      <section class="details-grid">
+        <div class="detail-card">
+          <div class="detail-icon"><i class="fa-solid fa-temperature-half"></i></div>
+          <div class="detail-body">
+            <span class="detail-label">Feels Like</span>
+            <span class="detail-value" id="feelsLike">--</span>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon"><i class="fa-solid fa-droplet"></i></div>
+          <div class="detail-body">
+            <span class="detail-label">Humidity</span>
+            <span class="detail-value" id="humidity">--</span>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon"><i class="fa-solid fa-wind"></i></div>
+          <div class="detail-body">
+            <span class="detail-label">Wind Speed</span>
+            <span class="detail-value" id="windSpeed">--</span>
+          </div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-icon"><i class="fa-solid fa-eye"></i></div>
+          <div class="detail-body">
+            <span class="detail-label">Visibility</span>
+            <span class="detail-value" id="visibility">--</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="forecast-section">
+        <p class="forecast-title">
+          <i class="fa-solid fa-calendar-days"></i> &nbsp;5-Day Forecast
+        </p>
+        <div class="forecast-grid" id="forecastGrid"></div>
+      </section>
+
+      <div class="backend-grid">
+        <section class="backend-card">
+          <div class="backend-header">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <h3>Search History</h3>
+            <span class="backend-badge">Cloud Storage</span>
+          </div>
+          <div class="backend-list" id="historyList">
+            <p class="empty-msg">No history yet...</p>
+          </div>
+        </section>
+        <section class="backend-card">
+          <div class="backend-header">
+            <i class="fa-solid fa-star"></i>
+            <h3>Favourites</h3>
+            <span class="backend-badge">Cloud Storage</span>
+          </div>
+          <div class="backend-list" id="favList">
+            <p class="empty-msg">No favourites yet...</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="quick-cities">
+        <p class="quick-label">Quick Access</p>
+        <div class="city-pills" id="cityPills"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- An sanya type="module" anan don Firebase ya yi aiki da kyau -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
